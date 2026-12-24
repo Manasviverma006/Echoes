@@ -1,0 +1,37 @@
+# Datasets (keep large raw audio & unused datasets out of Git; local copies stay intact)
+datasets/*
+!datasets/gtzan/
+datasets/gtzan/*
+!datasets/gtzan/final_genre_classifier.pkl
+!datasets/gtzan/genre_feature_names.pkl
+!datasets/Spotify/
+datasets/Spotify/*
+!datasets/Spotify/echoes_clustered.csv
+data/
+
+# Virtual environments
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.env*
+.streamlit/secrets.toml
+
+# Generated models (except the two required by app.py above)
+*.pkl
+!datasets/gtzan/final_genre_classifier.pkl
+!datasets/gtzan/genre_feature_names.pkl
+*.joblib
+*.h5
+*.keras
+
+# System
+.DS_Store
