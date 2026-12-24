@@ -1,4 +1,9 @@
 # Echoes
+
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://manasviverma006-echoes-app-exxajc.streamlit.app/)
+
+**Live Demo:** https://manasviverma006-echoes-app-exxajc.streamlit.app/
+
 #  Echoes — AI-Powered Music Intelligence & Recommendation System
 
 **Echoes** is a machine learning-based music intelligence platform that analyses musical characteristics, classifies songs by genre, discovers similarities between tracks, and recommends music based on the listener's selected mood.
