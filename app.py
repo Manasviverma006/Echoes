@@ -7,6 +7,8 @@ import joblib
 import tempfile
 import os
 import plotly.graph_objects as go
+import requests
+from language_detector import detect_language, detector
 
 from sklearn.preprocessing import StandardScaler
 from sklearn.neighbors import NearestNeighbors
@@ -90,12 +92,21 @@ model, feature_names = load_genre_model()
 @st.cache_resource
 def load_recommendation_data():
 
+
+
+
     spotify_path = get_file_path(
         "datasets", "Spotify",
         "echoes_clustered.csv"
     )
 
     df = pd.read_csv(spotify_path)
+
+    print("Dataset Columns:")
+    print(df.columns.tolist())
+
+    print("\nFirst 5 Rows:")
+    print(df.head())
 
     track_column = "track_name"
 
@@ -178,6 +189,236 @@ def load_recommendation_data():
     artist_column
 ) = load_recommendation_data()
 
+spotify_df["track_id"] = spotify_df["track_id"].astype(str)
+
+# ==========================================
+# LOAD LANGUAGE DATABASE
+# ==========================================
+
+language_database_path = get_file_path(
+    "language_database.csv"
+)
+print("LANGUAGE DATABASE FILE:", language_database_path)
+
+language_database = pd.read_csv(
+    language_database_path
+)
+
+language_database["track_id"] = (
+    language_database["track_id"].astype(str)
+)
+
+language_database = language_database.drop_duplicates(
+    subset="track_id",
+    keep="last"
+)
+
+# Map each Spotify track ID to its detected language
+language_map = (
+    language_database
+    .set_index("track_id")["language"]
+    .to_dict()
+)
+
+
+# ==========================================
+# AUTOMATIC LANGUAGE DETECTION
+# ==========================================
+
+def fetch_song_language(song):
+
+    track_id = str(song["track_id"])
+
+    st.write("DEBUG — Track ID:", track_id)
+    st.write("DEBUG — Is track in database:", track_id in language_map)
+    st.write("DEBUG — Existing language:", language_map.get(track_id, "No record"))
+
+    global language_database
+
+    track_id = str(song["track_id"])
+
+    # Check whether language is already available
+    if track_id in language_map:
+        return language_map[track_id]
+
+    st.info("🌍 Language not found. Checking song lyrics...")
+
+    params = {
+        "track_name": song["track_name"],
+        "artist_name": song["artists"],
+        "album_name": song["album_name"],
+        "duration": round(song["duration_ms"] / 1000)
+    }
+
+    headers = {
+        "User-Agent": "Echoes/1.0 (Music Discovery Project)"
+    }
+
+    try:
+
+        response = requests.get(
+            "https://lrclib.net/api/get",
+            params=params,
+            headers=headers,
+            timeout=15
+        )
+
+        if response.status_code == 404:
+
+            language = "Unknown"
+            status = "No match found"
+
+        elif response.status_code == 429:
+
+            st.warning(
+                "Lyrics service rate limit reached. Try again later."
+            )
+            return "Unknown"
+
+        elif response.status_code == 200:
+
+            data = response.json()
+
+            if data.get("instrumental"):
+
+                language = "Instrumental"
+                status = "Instrumental"
+
+            
+            else:
+
+                lyrics = data.get("plainLyrics")
+
+                if lyrics and len(lyrics.strip()) >= 50:
+
+                    # Check writing system
+                    devanagari_count = sum(
+                        '\u0900' <= char <= '\u097F'
+                        for char in lyrics
+                    )
+
+                    latin_count = sum(
+                        'a' <= char.lower() <= 'z'
+                        for char in lyrics
+                    )
+
+                    st.write("DEBUG — Lyrics length:", len(lyrics))
+                    st.write("DEBUG — Devanagari characters:", devanagari_count)
+                    st.write("DEBUG — Latin characters:", latin_count)
+
+                    # Inspect language prediction confidence
+                    confidence_values = detector.compute_language_confidence_values(
+                        lyrics
+                    )
+
+                    top_candidates = sorted(
+                        confidence_values,
+                        key=lambda item: item.value,
+                        reverse=True
+                    )[:5]
+
+                    st.write(
+                        "LRCLIB matched song:",
+                        data.get("trackName"),
+                        "-",
+                        data.get("artistName")
+                    )
+
+                    st.write(
+                        "Top language predictions:",
+                        [
+                            (
+                                item.language.name.title(),
+                                round(item.value, 4)
+                            )
+                            for item in top_candidates
+                        ]
+                    )
+
+                    language = detect_language(lyrics)
+                    status = "Lyrics found"
+
+                else:
+
+                    language = "Unknown"
+                    status = "Lyrics unavailable or too short"
+
+        else:
+
+            st.warning(
+                f"Lyrics service returned error: {response.status_code}"
+            )
+            return "Unknown"
+
+        # Save the result
+        new_record = pd.DataFrame([{
+            "track_id": track_id,
+            "track_name": song["track_name"],
+            "artists": song["artists"],
+            "language": language,
+            "status": status
+        }])
+
+        language_database = pd.concat(
+            [language_database, new_record],
+            ignore_index=True
+        )
+
+        language_database = language_database.drop_duplicates(
+            subset="track_id",
+            keep="last"
+        )
+
+        language_database.to_csv(
+            language_database_path,
+            index=False
+        )
+
+        print("SAVED TRACK ID:", track_id)
+        print("SAVED LANGUAGE:", language)
+
+        # Update the in-memory lookup
+        language_map[track_id] = language
+
+        return language
+
+    except requests.RequestException as error:
+
+        st.warning(f"Could not retrieve lyrics: {error}")
+        return "Unknown"
+
+
+language_explorer_df = spotify_df.merge(
+    language_database[
+        ["track_id", "language", "status"]
+    ],
+    on="track_id",
+    how="inner"
+)
+
+print("Language database connected!")
+print(
+    "Songs with language records:",
+    len(language_explorer_df)
+)
+
+
+# ==========================================
+# AVAILABLE LANGUAGES
+# ==========================================
+
+available_languages = sorted(
+    language_explorer_df[
+        ~language_explorer_df["language"].isin(
+            ["Unknown", "Instrumental"]
+        )
+    ]["language"]
+    .dropna()
+    .unique()
+    .tolist()
+)
+
+print("Available languages:", available_languages)
 
 # ==========================================
 # 5. AUDIO FEATURE EXTRACTION
@@ -226,7 +467,8 @@ def extract_audio_features(file_path):
 def recommend_similar_songs(
     song_name,
     artist_name=None,
-    n_recommendations=10
+    n_recommendations=10,
+    selected_languages=None
 ):
 
     matches = spotify_df[
@@ -275,6 +517,18 @@ def recommend_similar_songs(
         indices[0]
     ):
 
+        # Apply language filter
+        candidate_track_id = str(
+            spotify_df.iloc[index]["track_id"]
+        )
+
+        candidate_language = language_map.get(
+            candidate_track_id,
+            "Unknown"
+        )
+
+        if selected_languages and candidate_language not in selected_languages:
+            continue
         song = str(
             spotify_df.iloc[index][track_column]
         ).strip()
@@ -346,9 +600,11 @@ MOOD_PROFILES = {
 }
 
 
+
 def recommend_by_mood(
     mood,
-    n_recommendations=10
+    n_recommendations=10,
+    selected_languages=None
 ):
 
     if mood not in MOOD_PROFILES:
@@ -368,9 +624,76 @@ def recommend_by_mood(
         spotify_scaled
     )[0]
 
-    top_indices = np.argsort(
-        similarities
-    )[::-1][:n_recommendations]
+    # Find eligible songs based on selected languages
+    if selected_languages:
+
+        eligible_indices = []
+
+        for index, song in spotify_df.iterrows():
+
+            track_id = str(song["track_id"])
+
+            language = language_map.get(
+                track_id,
+                "Unknown"
+            )
+
+            if language in selected_languages:
+                eligible_indices.append(index)
+
+        eligible_indices = np.array(eligible_indices)
+
+    else:
+
+        eligible_indices = np.arange(len(spotify_df))
+
+
+    # Remove duplicate songs before ranking
+    eligible_songs = spotify_df.iloc[
+        eligible_indices
+    ].copy()
+
+    eligible_songs["_song_key"] = (
+        eligible_songs[track_column]
+        .astype(str)
+        .str.strip()
+        .str.casefold()
+    )
+
+    eligible_songs["_artist_key"] = (
+        eligible_songs[artist_column]
+        .astype(str)
+        .str.strip()
+        .str.casefold()
+    )
+
+    eligible_songs["_position"] = eligible_indices
+
+    eligible_songs = eligible_songs.drop_duplicates(
+        subset=["_song_key", "_artist_key"],
+        keep="first"
+    )
+
+    eligible_indices = eligible_songs[
+        "_position"
+    ].to_numpy()
+    
+    # No matching songs
+    if len(eligible_indices) == 0:
+        return pd.DataFrame(
+            columns=["Song", "Artist", "Similarity (%)"]
+        )
+    
+    
+
+    # Rank only eligible songs
+    sorted_positions = np.argsort(
+        similarities[eligible_indices]
+    )[::-1]
+
+    top_indices = eligible_indices[
+        sorted_positions[:n_recommendations]
+    ]
 
     recommendations = spotify_df.iloc[
         top_indices
@@ -387,6 +710,7 @@ def recommend_by_mood(
     )
 
     return recommendations.reset_index(drop=True)
+
 
 
 # ==========================================
@@ -746,6 +1070,14 @@ similar_count = st.slider(
     key="similar_count"
 )
 
+selected_similar_languages = st.multiselect(
+    "Filter recommendations by language",
+    options=available_languages,
+    default=[],
+    placeholder="Choose one or more languages (empty = all)",
+    key="similar_languages"
+)
+
 if st.button("Find Similar Songs"):
 
     if similar_song_name.strip():
@@ -755,10 +1087,11 @@ if st.button("Find Similar Songs"):
             try:
 
                 recommendations = recommend_similar_songs(
-                    similar_song_name.strip(),
-                    similar_artist_name.strip() or None,
-                    similar_count
-                )
+                similar_song_name.strip(),
+                similar_artist_name.strip() or None,
+                similar_count,
+                selected_similar_languages
+            )
 
                 if recommendations is None or recommendations.empty:
 
@@ -815,6 +1148,15 @@ number_of_songs = st.slider(
     key="mood_count"
 )
 
+selected_mood_languages = st.multiselect(
+    "Filter playlist by language",
+    options=available_languages,
+    default=[],
+    placeholder="Choose one or more languages (empty = all)",
+    key="mood_languages"
+)
+
+
 if st.button("Recommend Songs for My Mood"):
 
     with st.spinner(
@@ -825,18 +1167,28 @@ if st.button("Recommend Songs for My Mood"):
 
             mood_recommendations = recommend_by_mood(
                 selected_mood,
-                number_of_songs
+                number_of_songs,
+                selected_mood_languages
             )
 
-            st.success(
-                f"Your {selected_mood} mood playlist is ready!"
-            )
+            if mood_recommendations.empty:
 
-            st.dataframe(
-                mood_recommendations,
-                use_container_width=True,
-                hide_index=True
-            )
+                st.warning(
+                    "No songs found for the selected languages. "
+                    "Try selecting more languages."
+                )
+
+            else:
+
+                st.success(
+                    f"Your {selected_mood} mood playlist is ready!"
+                )
+
+                st.dataframe(
+                    mood_recommendations,
+                    use_container_width=True,
+                    hide_index=True
+                )
 
         except Exception as e:
 
@@ -1165,7 +1517,161 @@ else:
 
 
 # ==========================================
-# 15. FOOTER
+# 15. LANGUAGE EXPLORER
+# ==========================================
+
+st.divider()
+
+st.header("🌍 Explore Music by Language")
+
+st.write(
+    "Discover songs from different languages "
+    "using Echoes' language detection system."
+)
+
+if language_explorer_df.empty:
+
+    st.info("No language records are available yet.")
+
+else:
+
+    # Language statistics
+    language_counts = (
+        language_explorer_df["language"]
+        .fillna("Unknown")
+        .value_counts()
+        .sort_values(ascending=False)
+    )
+
+    total_songs = len(language_explorer_df)
+
+    detected_languages = language_explorer_df[
+        ~language_explorer_df["language"].isin(
+            ["Unknown", "Instrumental"]
+        )
+    ]["language"].nunique()
+
+    instrumental_count = (
+        language_explorer_df["language"] == "Instrumental"
+    ).sum()
+
+    # Summary metrics
+    col1, col2, col3 = st.columns(3)
+
+    col1.metric(
+        "Songs with Records",
+        f"{total_songs:,}"
+    )
+
+    col2.metric(
+        "Languages Detected",
+        detected_languages
+    )
+
+    col3.metric(
+        "Instrumental Tracks",
+        int(instrumental_count)
+    )
+
+    # Language distribution
+    st.subheader("📊 Language Distribution")
+
+    language_chart = (
+        language_counts
+        .rename_axis("Language")
+        .reset_index(name="Number of Songs")
+    )
+
+    st.bar_chart(
+        language_chart,
+        x="Language",
+        y="Number of Songs"
+    )
+
+    # Search by language
+    st.subheader("🔎 Find Songs by Language")
+
+    available_languages = sorted(
+        language_explorer_df["language"]
+        .fillna("Unknown")
+        .unique()
+        .tolist()
+    )
+
+    selected_language = st.selectbox(
+        "Select a language",
+        available_languages,
+        key="language_selection"
+    )
+
+    filtered_songs = language_explorer_df[
+        language_explorer_df["language"].fillna("Unknown")
+        == selected_language
+    ].copy()
+
+    # Search by song or artist
+    search_query = st.text_input(
+        "Search by song or artist",
+        key="language_search"
+    )
+
+    if search_query.strip():
+
+        search_mask = (
+            filtered_songs[track_column]
+            .astype(str)
+            .str.contains(
+                search_query,
+                case=False,
+                na=False,
+                regex=False
+            )
+            |
+            filtered_songs[artist_column]
+            .astype(str)
+            .str.contains(
+                search_query,
+                case=False,
+                na=False,
+                regex=False
+            )
+        )
+
+        filtered_songs = filtered_songs[search_mask]
+
+    st.caption(
+        f"Showing {len(filtered_songs):,} matching songs."
+    )
+
+    # Display results
+    display_columns = [
+        track_column,
+        artist_column,
+        "language",
+        "status"
+    ]
+
+    if "track_genre" in filtered_songs.columns:
+        display_columns.append("track_genre")
+
+    if "popularity" in filtered_songs.columns:
+        display_columns.append("popularity")
+
+    st.dataframe(
+        filtered_songs[display_columns].head(100),
+        use_container_width=True,
+        hide_index=True
+    )
+
+    st.caption(
+        "This feature currently covers only songs present in "
+        "the language database, not the entire Spotify dataset. "
+        "Unknown means lyrics were unavailable, too short, "
+        "or no matching LRCLIB entry was found."
+    )
+
+# ==========================================
+# 16. FOOTER
 # ==========================================
 
 st.divider()
