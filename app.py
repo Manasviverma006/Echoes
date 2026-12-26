@@ -165,6 +165,115 @@ h2 {
     margin-top: 1.5rem;
 }
 
+
+/* ==========================================
+   HOMEPAGE
+========================================== */
+
+.echoes-hero {
+    padding: 48px 42px;
+    margin: 10px 0 35px 0;
+    border-radius: 22px;
+    background:
+        radial-gradient(
+            circle at 90% 10%,
+            rgba(139, 92, 246, 0.20),
+            transparent 38%
+        ),
+        linear-gradient(
+            135deg,
+            #1B1628,
+            #110D1C
+        );
+    border: 1px solid #352747;
+}
+
+.echoes-eyebrow {
+    color: #A78BFA;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.echoes-hero h1 {
+    color: #F5F3FF;
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin-bottom: 18px;
+}
+
+.echoes-hero h1 span {
+    color: #A78BFA;
+}
+
+.echoes-description {
+    color: #B9AECF;
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 650px;
+}
+
+/* ==========================================
+   HOMEPAGE — FEATURE CARDS
+========================================== */
+
+.echoes-card-title {
+    color: #F5F3FF;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.echoes-card-description {
+    color: #A99DBD;
+    font-size: 13px;
+    line-height: 1.7;
+    min-height: 45px;
+}
+
+/* Card hover effect */
+
+[data-testid="stVerticalBlockBorderWrapper"] {
+    transition: all 0.25s ease;
+}
+
+[data-testid="stVerticalBlockBorderWrapper"]:hover {
+    border-color: #8B5CF6;
+    box-shadow: 0 8px 28px rgba(139, 92, 246, 0.12);
+}
+
+/* Homepage buttons */
+
+.echoes-home-button .stButton button {
+    width: 100%;
+    background: #251C35;
+    border: 1px solid #493660;
+    color: #DCCBFF;
+    border-radius: 9px;
+    font-size: 13px;
+}
+
+.echoes-home-button .stButton button:hover {
+    background: #392653;
+    border-color: #A78BFA;
+    color: white;
+}
+
+/* Responsive hero */
+
+@media (max-width: 768px) {
+    .echoes-hero {
+        padding: 30px 22px;
+    }
+
+    .echoes-hero h1 {
+        font-size: 36px;
+    }
+}
+
 </style>
 """, unsafe_allow_html=True)
 
@@ -1096,125 +1205,195 @@ with st.sidebar:
 # ==========================================
 
 
+
 if selected_page == "Home":
 
+    # ==========================================
+    # HERO SECTION
+    # ==========================================
+
     st.markdown("""
-    <div style="padding: 35px 10px 25px 10px;">
-
-        <p style="
-            color: #A78BFA;
-            font-size: 13px;
-            font-weight: 700;
-            letter-spacing: 3px;
-        ">
-            YOUR MUSIC, DECODED
-        </p>
-
-        <h1 style="
-            font-size: 52px;
-            font-weight: 800;
-            line-height: 1.15;
-            margin-bottom: 12px;
-        ">
-            Discover the <span style="color:#A78BFA;">science</span><br>
+    <div class="echoes-hero">
+        <p class="echoes-eyebrow">YOUR MUSIC, DECODED</p>
+        <h1>
+            Discover the <span>science</span><br>
             behind your sound.
         </h1>
-
-        <p style="
-            color: #B9AECF;
-            font-size: 17px;
-            max-width: 650px;
-            line-height: 1.7;
-        ">
+        <p class="echoes-description">
             Explore your music through machine learning.
             Decode genres, uncover moods, discover similar songs
             and understand the unique DNA of every track.
         </p>
-
     </div>
     """, unsafe_allow_html=True)
 
-    st.markdown("---")
 
-    st.subheader("Explore Echoes")
+    # ==========================================
+    # EXPLORE ECHOES
+    # ==========================================
 
-    col1, col2 = st.columns(2)
+    st.markdown("""
+    <p style="color:#A78BFA; font-size:11px; font-weight:700;
+    letter-spacing:3px;">
+        YOUR MUSIC EXPERIENCE
+    </p>
 
-    with col1:
-        with st.container(border=True):
-            st.markdown("### 🎧 Analyse Music")
-            st.write("Discover the genre and characteristics of your audio.")
-            if st.button(
-                "Analyse a track",
-                key="home_analyse",
-                on_click=lambda: st.session_state.update(
-                    selected_page="Analyse Music"
-                )
-            ):
-                st.rerun()
+    <h2 style="color:#F5F3FF; font-size:28px; font-weight:800;
+    margin-top:5px;">
+        Explore Echoes
+    </h2>
 
-        with st.container(border=True):
-            st.markdown("### 💫 Mood Studio")
-            st.write("Find music that matches how you feel.")
-            if st.button(
-                "Mood Studio",
-                key="home_mood",
-                on_click=lambda: st.session_state.update(
-                    selected_page="Mood Studio"
-                )
-            ):
-                st.rerun()
+    <p style="color:#958AA8; font-size:14px;">
+        Six ways to understand, explore and discover music.
+    </p>
+    """, unsafe_allow_html=True)
 
-        with st.container(border=True):
-            st.markdown("### 🧬 Sound DNA")
-            st.write("Uncover the musical fingerprint of a track.")
-            if st.button(
-                "Sound DNA",
-                key="home_dna",
-                on_click=lambda: st.session_state.update(
-                    selected_page="Sound DNA"
-                )
-            ):
-                st.rerun()
+    # ==========================================
+    # FEATURE DEFINITIONS
+    # ==========================================
 
-    with col2:
-        with st.container(border=True):
-            st.markdown("### 🎵 Similar Songs")
-            st.write("Discover tracks with similar musical characteristics.")
-            if st.button(
-                "Similar Songs",
-                key="home_similar",
-                on_click=lambda: st.session_state.update(
-                    selected_page="Similar Songs"
-                )
-            ):
-                st.rerun()
+    features = [
 
-        with st.container(border=True):
-            st.markdown("### 🌌 Explore Clusters")
-            st.write("Explore how machine learning groups music together.")
-            if st.button(
-                "Explore Clusters",
-                key="home_clusters",
-                on_click=lambda: st.session_state.update(
-                    selected_page="Explore Clusters"
-                )
-            ):
-                st.rerun()
+        {
+            "icon": "🎧",
+            "name": "Analyse Music",
+            "description": (
+                "Discover the genre and hidden "
+                "characteristics of your audio."
+            ),
+            "button": "Analyse a track",
+            "page": "Analyse Music"
+        },
 
-        with st.container(border=True):
-            st.markdown("### 🌍 Language Explorer")
-            st.write("Explore music across different languages.")
-            if st.button(
-                "Language Explorer",
-                key="home_langauge",
-                on_click=lambda: st.session_state.update(
-                    selected_page="Language Explorer"
-                )
-            ):
-                st.rerun()
+        {
+            "icon": "💫",
+            "name": "Mood Studio",
+            "description": (
+                "Find songs that resonate with "
+                "your current mood."
+            ),
+            "button": "Explore moods",
+            "page": "Mood Studio"
+        },
+
+        {
+            "icon": "🧬",
+            "name": "Sound DNA",
+            "description": (
+                "Uncover the unique musical "
+                "fingerprint of every track."
+            ),
+            "button": "Decode Sound DNA",
+            "page": "Sound DNA"
+        },
+
+        {
+            "icon": "🎵",
+            "name": "Similar Songs",
+            "description": (
+                "Discover tracks with similar "
+                "musical characteristics."
+            ),
+            "button": "Find similar songs",
+            "page": "Similar Songs"
+        },
+
+        {
+            "icon": "🌌",
+            "name": "Explore Clusters",
+            "description": (
+                "Explore how machine learning "
+                "groups music together."
+            ),
+            "button": "Explore clusters",
+            "page": "Explore Clusters"
+        },
+
+        {
+            "icon": "🌍",
+            "name": "Language Explorer",
+            "description": (
+                "Discover music and explore songs "
+                "across different languages."
+            ),
+            "button": "Explore languages",
+            "page": "Language Explorer"
+        }
+
+    ]
 
 
+    # ==========================================
+    # FEATURE CARD GRID
+    # ==========================================
+
+    for row_start in range(0, len(features), 3):
+
+        columns = st.columns(3, gap="medium")
+
+        for column, feature in zip(
+            columns,
+            features[row_start:row_start + 3]
+        ):
+
+            with column:
+
+                with st.container(border=True):
+
+                    st.markdown(
+                        f"""
+                        <div style="
+                            font-size: 30px;
+                            margin-bottom: 14px;
+                        ">
+                            {feature["icon"]}
+                        </div>
+
+                        <div class="echoes-card-title">
+                            {feature["name"]}
+                        </div>
+
+                        <div class="echoes-card-description">
+                            {feature["description"]}
+                        </div>
+                        """,
+                        unsafe_allow_html=True
+                    )
+
+                    st.markdown(
+                        '<div class="echoes-home-button">',
+                        unsafe_allow_html=True
+                    )
+
+                    st.button(
+                        feature["button"],
+                        key=f"home_{feature['page']}",
+                        use_container_width=True,
+                        on_click=lambda page=feature["page"]: (
+                            st.session_state.update(
+                                selected_page=page
+                            )
+                        )
+                    )
+
+                    st.markdown("</div>", unsafe_allow_html=True)
+
+
+    # ==========================================
+    # HOMEPAGE FOOTER MESSAGE
+    # ==========================================
+
+    st.markdown("""
+    <div style="text-align:center; margin-top:50px;">
+        <p style="color:#A78BFA; font-size:13px;
+        font-weight:700; letter-spacing:3px;">
+            ECHOES
+        </p>
+        <p style="color:#756985; font-size:12px;">
+            Every song has a story. Discover yours.
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
 # ==========================================
 # 10. GENRE CLASSIFICATION
