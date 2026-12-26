@@ -25,6 +25,149 @@ st.set_page_config(
     layout="wide"
 )
 
+# ==========================================
+# ECHOES — DARK VIOLET DESIGN SYSTEM
+# ==========================================
+
+st.markdown("""
+<style>
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+html, body, [class*="css"] {
+    font-family: 'Inter', sans-serif;
+}
+
+.stApp {
+    background-color: #0B0912;
+    color: #F5F3FF;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #151020;
+    border-right: 1px solid #302440;
+}
+
+[data-testid="stSidebar"] > div:first-child {
+    padding-top: 2rem;
+}
+
+h1, h2, h3 {
+    color: #F5F3FF !important;
+    font-weight: 700 !important;
+}
+
+p, label, .stMarkdown {
+    color: #C4BDD4;
+}
+
+.stButton > button {
+    background: linear-gradient(135deg, #8B5CF6, #6D28D9);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0.65rem 1.2rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+.stButton > button:hover {
+    background: linear-gradient(135deg, #A78BFA, #7C3AED);
+    border: none;
+    transform: translateY(-2px);
+}
+
+[data-testid="stMetric"] {
+    background-color: #1B1628;
+    border: 1px solid #352747;
+    padding: 18px;
+    border-radius: 14px;
+}
+
+[data-testid="stFileUploader"] {
+    background-color: #1B1628;
+    border: 1px dashed #8B5CF6;
+    border-radius: 14px;
+    padding: 15px;
+}
+
+hr {
+    border-color: #302440;
+}
+
+/* INPUT FIELDS */
+.stTextInput input,
+.stTextArea textarea,
+.stSelectbox div[data-baseweb="select"] > div,
+.stNumberInput input {
+    background-color: #1B1628 !important;
+    color: #F5F3FF !important;
+    border: 1px solid #403052 !important;
+    border-radius: 10px !important;
+}
+
+/* DROPDOWN OPTIONS */
+[data-baseweb="popover"] {
+    background-color: #1B1628 !important;
+}
+
+[data-baseweb="menu"] {
+    background-color: #1B1628 !important;
+}
+
+[role="option"] {
+    color: #F5F3FF !important;
+}
+
+/* EXPANDERS */
+[data-testid="stExpander"] {
+    background-color: #1B1628;
+    border: 1px solid #352747;
+    border-radius: 12px;
+}
+
+/* CONTENT CONTAINERS */
+[data-testid="stVerticalBlockBorderWrapper"] {
+    background-color: #1B1628;
+    border: 1px solid #352747;
+    border-radius: 14px;
+    padding: 12px;
+}
+
+/* SIDEBAR NAVIGATION */
+[data-testid="stSidebar"] [data-testid="stRadio"] label {
+    color: #D8CFF0;
+    font-weight: 500;
+}
+
+/* CAPTIONS */
+.stCaption {
+    color: #958AA8 !important;
+}
+
+/* AUDIO PLAYER */
+audio {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.block-container {
+    padding-top: 2.5rem;
+    padding-bottom: 3rem;
+    max-width: 1400px;
+}
+
+h1 {
+    letter-spacing: -1px;
+}
+
+h2 {
+    margin-top: 1.5rem;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PROJECT_DIR = os.path.dirname(BASE_DIR)
 
@@ -677,7 +820,7 @@ def recommend_by_mood(
     eligible_indices = eligible_songs[
         "_position"
     ].to_numpy()
-    
+
     # No matching songs
     if len(eligible_indices) == 0:
         return pd.DataFrame(
@@ -909,204 +1052,477 @@ def create_sound_dna_chart(song):
 # 9. MAIN INTERFACE
 # ==========================================
 
-st.title("🎵 Echoes")
+# ==========================================
+# ECHOES SIDEBAR NAVIGATION
+# ==========================================
 
-st.subheader(
-    "Discover the intelligence behind your music"
-)
+with st.sidebar:
 
-st.write(
-    "An AI-powered music intelligence and "
-    "recommendation system."
-)
+    st.markdown("""
+    <div style="padding: 10px 0 25px 0;">
+        <h1 style="color:#A78BFA; font-size:30px;">
+            ◈ ECHOES
+        </h1>
+        <p style="color:#958AA8; font-size:12px;">
+            MUSIC INTELLIGENCE PLATFORM
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
 
-st.divider()
+    st.markdown("---")
+
+    selected_page = st.radio(
+        "NAVIGATION",
+        [
+            "Home",
+            "Analyse Music",
+            "Similar Songs",
+            "Mood Studio",
+            "Sound DNA",
+            "Explore Clusters",
+            "Language Explorer"
+        ],
+        key="selected_page",
+        label_visibility="visible"
+    )
+
+    st.markdown("---")
+
+    st.caption("Powered by Machine Learning")
+    st.caption("Echoes © 2026")
+
+# ==========================================
+# MAIN PAGE HEADER
+# ==========================================
+
+
+if selected_page == "Home":
+
+    st.markdown("""
+    <div style="padding: 35px 10px 25px 10px;">
+
+        <p style="
+            color: #A78BFA;
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: 3px;
+        ">
+            YOUR MUSIC, DECODED
+        </p>
+
+        <h1 style="
+            font-size: 52px;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 12px;
+        ">
+            Discover the <span style="color:#A78BFA;">science</span><br>
+            behind your sound.
+        </h1>
+
+        <p style="
+            color: #B9AECF;
+            font-size: 17px;
+            max-width: 650px;
+            line-height: 1.7;
+        ">
+            Explore your music through machine learning.
+            Decode genres, uncover moods, discover similar songs
+            and understand the unique DNA of every track.
+        </p>
+
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.markdown("---")
+
+    st.subheader("Explore Echoes")
+
+    col1, col2 = st.columns(2)
+
+    with col1:
+        with st.container(border=True):
+            st.markdown("### 🎧 Analyse Music")
+            st.write("Discover the genre and characteristics of your audio.")
+            if st.button(
+                "Analyse a track",
+                key="home_analyse",
+                on_click=lambda: st.session_state.update(
+                    selected_page="Analyse Music"
+                )
+            ):
+                st.rerun()
+
+        with st.container(border=True):
+            st.markdown("### 💫 Mood Studio")
+            st.write("Find music that matches how you feel.")
+            if st.button(
+                "Mood Studio",
+                key="home_mood",
+                on_click=lambda: st.session_state.update(
+                    selected_page="Mood Studio"
+                )
+            ):
+                st.rerun()
+
+        with st.container(border=True):
+            st.markdown("### 🧬 Sound DNA")
+            st.write("Uncover the musical fingerprint of a track.")
+            if st.button(
+                "Sound DNA",
+                key="home_dna",
+                on_click=lambda: st.session_state.update(
+                    selected_page="Sound DNA"
+                )
+            ):
+                st.rerun()
+
+    with col2:
+        with st.container(border=True):
+            st.markdown("### 🎵 Similar Songs")
+            st.write("Discover tracks with similar musical characteristics.")
+            if st.button(
+                "Similar Songs",
+                key="home_similar",
+                on_click=lambda: st.session_state.update(
+                    selected_page="Similar Songs"
+                )
+            ):
+                st.rerun()
+
+        with st.container(border=True):
+            st.markdown("### 🌌 Explore Clusters")
+            st.write("Explore how machine learning groups music together.")
+            if st.button(
+                "Explore Clusters",
+                key="home_clusters",
+                on_click=lambda: st.session_state.update(
+                    selected_page="Explore Clusters"
+                )
+            ):
+                st.rerun()
+
+        with st.container(border=True):
+            st.markdown("### 🌍 Language Explorer")
+            st.write("Explore music across different languages.")
+            if st.button(
+                "Language Explorer",
+                key="home_langauge",
+                on_click=lambda: st.session_state.update(
+                    selected_page="Language Explorer"
+                )
+            ):
+                st.rerun()
+
 
 
 # ==========================================
 # 10. GENRE CLASSIFICATION
 # ==========================================
 
-st.header("🎼 Music Genre Classification")
+if selected_page == "Analyse Music":
 
-st.write(
-    "Upload a song and let our machine learning "
-    "model identify its musical genre."
-)
+    st.markdown("""
+    <div style="padding: 10px 0 25px 0;">
 
-uploaded_file = st.file_uploader(
-    "Upload your music",
-    type=["mp3", "wav", "au"],
-    key="genre_upload"
-)
+        <p style="color:#A78BFA; font-size:12px;
+                  font-weight:700; letter-spacing:3px;">
+            MACHINE LEARNING
+        </p>
 
-if uploaded_file is not None:
+        <h1 style="font-size:38px; font-weight:800;">
+            🎧 Genre Intelligence
+        </h1>
 
-    st.audio(uploaded_file)
+        <p style="color:#B9AECF; font-size:16px;">
+            Upload a track and let Echoes uncover its musical identity.
+        </p>
 
-    if st.button(
-        "Analyse My Music",
-        type="primary"
-    ):
+    </div>
+    """, unsafe_allow_html=True)
 
-        temp_path = None
+    uploaded_file = st.file_uploader(
+        "Upload your music",
+        type=["mp3", "wav", "au"],
+        key="genre_upload"
+    )
 
-        with st.spinner("Analysing your music..."):
+    if uploaded_file is not None:
 
-            try:
+        st.audio(uploaded_file)
 
-                suffix = os.path.splitext(
-                    uploaded_file.name
-                )[1]
+        if st.button(
+            "Analyse My Music",
+            type="primary"
+        ):
 
-                with tempfile.NamedTemporaryFile(
-                    delete=False,
-                    suffix=suffix
-                ) as temp_file:
+            temp_path = None
 
-                    temp_file.write(
-                        uploaded_file.getvalue()
+            with st.spinner("Analysing your music..."):
+
+                try:
+
+                    suffix = os.path.splitext(
+                        uploaded_file.name
+                    )[1]
+
+                    with tempfile.NamedTemporaryFile(
+                        delete=False,
+                        suffix=suffix
+                    ) as temp_file:
+
+                        temp_file.write(
+                            uploaded_file.getvalue()
+                        )
+
+                        temp_path = temp_file.name
+
+                    features = extract_audio_features(
+                        temp_path
                     )
 
-                    temp_path = temp_file.name
+                    if len(features) != len(feature_names):
+                        raise ValueError(
+                            "Extracted feature count does not match model."
+                        )
 
-                features = extract_audio_features(
-                    temp_path
-                )
-
-                if len(features) != len(feature_names):
-                    raise ValueError(
-                        "Extracted feature count does not match model."
+                    features_df = pd.DataFrame(
+                        [features],
+                        columns=feature_names
                     )
 
-                features_df = pd.DataFrame(
-                    [features],
-                    columns=feature_names
-                )
+                    probabilities = model.predict_proba(
+                        features_df
+                    )[0]
 
-                probabilities = model.predict_proba(
-                    features_df
-                )[0]
+                    predicted_genre = model.classes_[
+                        np.argmax(probabilities)
+                    ]
 
-                predicted_genre = model.classes_[
-                    np.argmax(probabilities)
-                ]
+                    confidence = np.max(probabilities) * 100
 
-                confidence = np.max(probabilities) * 100
+                    st.success(
+                        f"Predicted Genre: {predicted_genre.title()}"
+                    )
 
-                st.success(
-                    f"Predicted Genre: {predicted_genre.title()}"
-                )
+                    st.metric(
+                        "Highest Genre Probability",
+                        f"{confidence:.2f}%"
+                    )
 
-                st.metric(
-                    "Highest Genre Probability",
-                    f"{confidence:.2f}%"
-                )
+                    results = pd.DataFrame({
+                        "Genre": model.classes_,
+                        "Probability (%)": probabilities * 100
+                    })
 
-                results = pd.DataFrame({
-                    "Genre": model.classes_,
-                    "Probability (%)": probabilities * 100
-                })
+                    results = results.sort_values(
+                        "Probability (%)",
+                        ascending=False
+                    )
 
-                results = results.sort_values(
-                    "Probability (%)",
-                    ascending=False
-                )
+                    st.subheader(
+                        "Genre Probability Breakdown"
+                    )
 
-                st.subheader(
-                    "Genre Probability Breakdown"
-                )
+                    st.bar_chart(
+                        results.set_index("Genre")
+                    )
 
-                st.bar_chart(
-                    results.set_index("Genre")
-                )
+                    st.dataframe(
+                        results,
+                        use_container_width=True,
+                        hide_index=True
+                    )
 
-                st.dataframe(
-                    results,
-                    use_container_width=True,
-                    hide_index=True
-                )
+                except Exception as e:
 
-            except Exception as e:
+                    st.error(
+                        f"Could not analyse audio: {e}"
+                    )
 
-                st.error(
-                    f"Could not analyse audio: {e}"
-                )
+                finally:
 
-            finally:
-
-                if temp_path and os.path.exists(temp_path):
-                    os.remove(temp_path)
+                    if temp_path and os.path.exists(temp_path):
+                        os.remove(temp_path)
 
 
 # ==========================================
 # 11. SIMILAR SONG RECOMMENDATION
 # ==========================================
 
-st.divider()
 
-st.header("🎧 Discover Similar Songs")
+if selected_page == "Similar Songs":
 
-st.write(
-    "Enter a song you love and Echoes will "
-    "recommend musically similar tracks."
-)
+    st.markdown("""
+    <div style="padding: 10px 0 25px 0;">
 
-similar_song_name = st.text_input(
-    "Enter song name",
-    key="similar_song"
-)
+        <p style="color:#A78BFA; font-size:12px;
+                  font-weight:700; letter-spacing:3px;">
+            INTELLIGENT RECOMMENDATIONS
+        </p>
 
-similar_artist_name = st.text_input(
-    "Artist name (optional)",
-    key="similar_artist"
-)
+        <h1 style="font-size:38px; font-weight:800;">
+            🎵 Discover Similar Sounds
+        </h1>
 
-similar_count = st.slider(
-    "Number of recommendations",
-    min_value=5,
-    max_value=20,
-    value=10,
-    key="similar_count"
-)
+        <p style="color:#B9AECF; font-size:16px;">
+            Find tracks that share similar musical characteristics.
+        </p>
 
-selected_similar_languages = st.multiselect(
-    "Filter recommendations by language",
-    options=available_languages,
-    default=[],
-    placeholder="Choose one or more languages (empty = all)",
-    key="similar_languages"
-)
+    </div>
+    """, unsafe_allow_html=True)
 
-if st.button("Find Similar Songs"):
+    similar_song_name = st.text_input(
+        "Enter song name",
+        key="similar_song"
+    )
 
-    if similar_song_name.strip():
+    similar_artist_name = st.text_input(
+        "Artist name (optional)",
+        key="similar_artist"
+    )
 
-        with st.spinner("Finding similar songs..."):
+    similar_count = st.slider(
+        "Number of recommendations",
+        min_value=5,
+        max_value=20,
+        value=10,
+        key="similar_count"
+    )
+
+    selected_similar_languages = st.multiselect(
+        "Filter recommendations by language",
+        options=available_languages,
+        default=[],
+        placeholder="Choose one or more languages (empty = all)",
+        key="similar_languages"
+    )
+
+    if st.button("Find Similar Songs"):
+
+        if similar_song_name.strip():
+
+            with st.spinner("Finding similar songs..."):
+
+                try:
+
+                    recommendations = recommend_similar_songs(
+                    similar_song_name.strip(),
+                    similar_artist_name.strip() or None,
+                    similar_count,
+                    selected_similar_languages
+                )
+
+                    if recommendations is None or recommendations.empty:
+
+                        st.warning(
+                            "Song not found. Try another song name."
+                        )
+
+                    else:
+
+                        st.success(
+                            "Here are your similar songs!"
+                        )
+
+                        st.dataframe(
+                            recommendations,
+                            use_container_width=True,
+                            hide_index=True
+                        )
+
+                except Exception as e:
+
+                    st.error(
+                        f"Recommendation error: {e}"
+                    )
+
+        else:
+
+            st.warning("Please enter a song name.")
+
+
+# ==========================================
+# 12. MOOD-BASED MUSIC RECOMMENDATION
+# ==========================================
+
+if selected_page == "Mood Studio":
+
+    st.markdown("""
+    <div style="padding: 10px 0 25px 0;">
+
+        <p style="color:#A78BFA; font-size:12px;
+                  font-weight:700; letter-spacing:3px;">
+            MUSIC MEETS EMOTION
+        </p>
+
+        <h1 style="font-size:38px; font-weight:800;">
+            💫 Music for Your Mood
+        </h1>
+
+        <p style="color:#B9AECF; font-size:16px;">
+            Discover music that resonates with how you feel.
+        </p>
+
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.write(
+        "Tell Echoes how you feel, and discover "
+        "music that matches your mood."
+    )
+
+    selected_mood = st.selectbox(
+        "How are you feeling today?",
+        list(MOOD_PROFILES.keys())
+    )
+
+    number_of_songs = st.slider(
+        "Number of songs",
+        min_value=5,
+        max_value=20,
+        value=10,
+        key="mood_count"
+    )
+
+    selected_mood_languages = st.multiselect(
+        "Filter playlist by language",
+        options=available_languages,
+        default=[],
+        placeholder="Choose one or more languages (empty = all)",
+        key="mood_languages"
+    )
+
+
+    if st.button("Recommend Songs for My Mood"):
+
+        with st.spinner(
+            f"Finding music for your {selected_mood.lower()} mood..."
+        ):
 
             try:
 
-                recommendations = recommend_similar_songs(
-                similar_song_name.strip(),
-                similar_artist_name.strip() or None,
-                similar_count,
-                selected_similar_languages
-            )
+                mood_recommendations = recommend_by_mood(
+                    selected_mood,
+                    number_of_songs,
+                    selected_mood_languages
+                )
 
-                if recommendations is None or recommendations.empty:
+                if mood_recommendations.empty:
 
                     st.warning(
-                        "Song not found. Try another song name."
+                        "No songs found for the selected languages. "
+                        "Try selecting more languages."
                     )
 
                 else:
 
                     st.success(
-                        "Here are your similar songs!"
+                        f"Your {selected_mood} mood playlist is ready!"
                     )
 
                     st.dataframe(
-                        recommendations,
+                        mood_recommendations,
                         use_container_width=True,
                         hide_index=True
                     )
@@ -1114,561 +1530,535 @@ if st.button("Find Similar Songs"):
             except Exception as e:
 
                 st.error(
-                    f"Recommendation error: {e}"
+                    f"Mood recommendation error: {e}"
                 )
-
-    else:
-
-        st.warning("Please enter a song name.")
-
-
-# ==========================================
-# 12. MOOD-BASED MUSIC RECOMMENDATION
-# ==========================================
-
-st.divider()
-
-st.header("💫 Music Based on Your Mood")
-
-st.write(
-    "Tell Echoes how you feel, and discover "
-    "music that matches your mood."
-)
-
-selected_mood = st.selectbox(
-    "How are you feeling today?",
-    list(MOOD_PROFILES.keys())
-)
-
-number_of_songs = st.slider(
-    "Number of songs",
-    min_value=5,
-    max_value=20,
-    value=10,
-    key="mood_count"
-)
-
-selected_mood_languages = st.multiselect(
-    "Filter playlist by language",
-    options=available_languages,
-    default=[],
-    placeholder="Choose one or more languages (empty = all)",
-    key="mood_languages"
-)
-
-
-if st.button("Recommend Songs for My Mood"):
-
-    with st.spinner(
-        f"Finding music for your {selected_mood.lower()} mood..."
-    ):
-
-        try:
-
-            mood_recommendations = recommend_by_mood(
-                selected_mood,
-                number_of_songs,
-                selected_mood_languages
-            )
-
-            if mood_recommendations.empty:
-
-                st.warning(
-                    "No songs found for the selected languages. "
-                    "Try selecting more languages."
-                )
-
-            else:
-
-                st.success(
-                    f"Your {selected_mood} mood playlist is ready!"
-                )
-
-                st.dataframe(
-                    mood_recommendations,
-                    use_container_width=True,
-                    hide_index=True
-                )
-
-        except Exception as e:
-
-            st.error(
-                f"Mood recommendation error: {e}"
-            )
 
 
 # ==========================================
 # 13. SOUND DNA - MUSICAL PERSONALITY
 # ==========================================
 
-st.divider()
 
-st.header("🧬 Sound DNA")
+if selected_page == "Sound DNA":
 
-st.write(
-    "Explore the musical personality of a song "
-    "through its audio features."
-)
+    st.markdown("""
+    <div style="padding: 10px 0 25px 0;">
 
-sound_dna_song = st.text_input(
-    "Enter a song name",
-    key="sound_dna_song"
-)
+        <p style="color:#A78BFA; font-size:12px;
+                  font-weight:700; letter-spacing:3px;">
+            THE SCIENCE OF SOUND
+        </p>
 
-sound_dna_artist = st.text_input(
-    "Artist name (optional)",
-    key="sound_dna_artist"
-)
+        <h1 style="font-size:38px; font-weight:800;">
+            🧬 Decode Your Sound DNA
+        </h1>
 
-if st.button("Explore Sound DNA"):
+        <p style="color:#B9AECF; font-size:16px;">
+            Explore the unique acoustic fingerprint hidden inside every song.
+        </p>
 
-    if sound_dna_song.strip():
+    </div>
+    """, unsafe_allow_html=True)
 
-        song = find_song(
-            sound_dna_song.strip(),
-            sound_dna_artist.strip() or None
-        )
+    st.write(
+        "Explore the musical personality of a song "
+        "through its audio features."
+    )
 
-        if song is None:
+    sound_dna_song = st.text_input(
+        "Enter a song name",
+        key="sound_dna_song"
+    )
 
-            st.warning(
-                "Song not found. Try another song name "
-                "or check the artist name."
+    sound_dna_artist = st.text_input(
+        "Artist name (optional)",
+        key="sound_dna_artist"
+    )
+
+    if st.button("Explore Sound DNA"):
+
+        if sound_dna_song.strip():
+
+            song = find_song(
+                sound_dna_song.strip(),
+                sound_dna_artist.strip() or None
             )
+
+            if song is None:
+
+                st.warning(
+                    "Song not found. Try another song name "
+                    "or check the artist name."
+                )
+
+            else:
+
+                st.success(
+                    f"Sound DNA: {song[track_column]}"
+                )
+
+                st.write(
+                    f"**Artist:** {song[artist_column]}"
+                )
+
+                sound_dna_chart = create_sound_dna_chart(song)
+
+                st.plotly_chart(
+                    sound_dna_chart,
+                    use_container_width=True,
+                    config={"displayModeBar": False}
+                )
+
+                st.subheader(
+                    "🎵 Audio Feature Breakdown"
+                )
+
+                feature_col1, feature_col2, feature_col3 = st.columns(3)
+
+                feature_col1.metric(
+                    "Danceability",
+                    f"{float(song['danceability']):.3f}"
+                )
+
+                feature_col2.metric(
+                    "Energy",
+                    f"{float(song['energy']):.3f}"
+                )
+
+                feature_col3.metric(
+                    "Valence",
+                    f"{float(song['valence']):.3f}"
+                )
+
+                feature_col4, feature_col5, feature_col6 = st.columns(3)
+
+                feature_col4.metric(
+                    "Acousticness",
+                    f"{float(song['acousticness']):.3f}"
+                )
+
+                feature_col5.metric(
+                    "Instrumentalness",
+                    f"{float(song['instrumentalness']):.3f}"
+                )
+
+                feature_col6.metric(
+                    "Tempo",
+                    f"{float(song['tempo']):.1f} BPM"
+                )
+
+                st.subheader(
+                    "Understanding Your Sound"
+                )
+
+                descriptions = {
+
+                    "Danceability": (
+                        "Indicates how suitable the track is for dancing."
+                    ),
+
+                    "Energy": (
+                        "Represents the intensity and activity of the track."
+                    ),
+
+                    "Valence": (
+                        "Describes the musical positivity conveyed by the track."
+                    ),
+
+                    "Acousticness": (
+                        "Estimates how acoustic the track sounds."
+                    ),
+
+                    "Instrumentalness": (
+                        "Estimates the likelihood that the track contains no vocals."
+                    ),
+
+                    "Tempo": (
+                        "Represents the estimated speed of the track in BPM."
+                    )
+                }
+
+                for feature_name, description in descriptions.items():
+
+                    st.write(
+                        f"**{feature_name}:** {description}"
+                    )
+
+                st.caption(
+                    "Note: Tempo is normalised only for the radar chart. "
+                    "Its original BPM value is shown above. "
+                    "These features describe audio characteristics, "
+                    "not a definitive judgement of a song's mood."
+                )
 
         else:
 
-            st.success(
-                f"Sound DNA: {song[track_column]}"
-            )
-
-            st.write(
-                f"**Artist:** {song[artist_column]}"
-            )
-
-            sound_dna_chart = create_sound_dna_chart(song)
-
-            st.plotly_chart(
-                sound_dna_chart,
-                use_container_width=True,
-                config={"displayModeBar": False}
-            )
-
-            st.subheader(
-                "🎵 Audio Feature Breakdown"
-            )
-
-            feature_col1, feature_col2, feature_col3 = st.columns(3)
-
-            feature_col1.metric(
-                "Danceability",
-                f"{float(song['danceability']):.3f}"
-            )
-
-            feature_col2.metric(
-                "Energy",
-                f"{float(song['energy']):.3f}"
-            )
-
-            feature_col3.metric(
-                "Valence",
-                f"{float(song['valence']):.3f}"
-            )
-
-            feature_col4, feature_col5, feature_col6 = st.columns(3)
-
-            feature_col4.metric(
-                "Acousticness",
-                f"{float(song['acousticness']):.3f}"
-            )
-
-            feature_col5.metric(
-                "Instrumentalness",
-                f"{float(song['instrumentalness']):.3f}"
-            )
-
-            feature_col6.metric(
-                "Tempo",
-                f"{float(song['tempo']):.1f} BPM"
-            )
-
-            st.subheader(
-                "Understanding Your Sound"
-            )
-
-            descriptions = {
-
-                "Danceability": (
-                    "Indicates how suitable the track is for dancing."
-                ),
-
-                "Energy": (
-                    "Represents the intensity and activity of the track."
-                ),
-
-                "Valence": (
-                    "Describes the musical positivity conveyed by the track."
-                ),
-
-                "Acousticness": (
-                    "Estimates how acoustic the track sounds."
-                ),
-
-                "Instrumentalness": (
-                    "Estimates the likelihood that the track contains no vocals."
-                ),
-
-                "Tempo": (
-                    "Represents the estimated speed of the track in BPM."
-                )
-            }
-
-            for feature_name, description in descriptions.items():
-
-                st.write(
-                    f"**{feature_name}:** {description}"
-                )
-
-            st.caption(
-                "Note: Tempo is normalised only for the radar chart. "
-                "Its original BPM value is shown above. "
-                "These features describe audio characteristics, "
-                "not a definitive judgement of a song's mood."
-            )
-
-    else:
-
-        st.warning("Please enter a song name.")
+            st.warning("Please enter a song name.")
 
 
 # ==========================================
 # 14. K-MEANS CLUSTER EXPLORER
 # ==========================================
 
-st.divider()
 
-st.header("🎶 Explore Music Clusters")
+if selected_page == "Explore Clusters":
 
-st.write(
-    "Discover groups of songs with similar audio "
-    "characteristics using Echoes' K-Means clustering."
-)
+    st.markdown("""
+    <div style="padding: 10px 0 25px 0;">
 
-if "cluster" in spotify_df.columns:
+        <p style="color:#A78BFA; font-size:12px;
+                  font-weight:700; letter-spacing:3px;">
+            UNSUPERVISED MACHINE LEARNING
+        </p>
 
-    available_clusters = sorted(
-        spotify_df["cluster"].dropna().unique()
+        <h1 style="font-size:38px; font-weight:800;">
+            🌌 Explore Music Universes
+        </h1>
+
+        <p style="color:#B9AECF; font-size:16px;">
+            Discover hidden patterns and relationships between songs through clustering.
+        </p>
+
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.write(
+        "Discover groups of songs with similar audio "
+        "characteristics using Echoes' K-Means clustering."
     )
 
-    st.subheader("📊 Cluster Overview")
+    if "cluster" in spotify_df.columns:
 
-    cluster_counts = (
-        spotify_df["cluster"]
-        .value_counts()
-        .sort_index()
-    )
-
-    col1, col2, col3 = st.columns(3)
-
-    col1.metric(
-        "Total Songs",
-        f"{len(spotify_df):,}"
-    )
-
-    col2.metric(
-        "Number of Clusters",
-        len(available_clusters)
-    )
-
-    col3.metric(
-        "Largest Cluster",
-        f"{cluster_counts.max():,}"
-    )
-
-    st.subheader("Cluster Distribution")
-
-    cluster_chart_data = (
-        cluster_counts
-        .rename_axis("Cluster")
-        .reset_index(name="Number of Songs")
-    )
-
-    st.bar_chart(
-        cluster_chart_data,
-        x="Cluster",
-        y="Number of Songs"
-    )
-
-    st.subheader("🔍 Explore an Individual Cluster")
-
-    selected_cluster = st.selectbox(
-        "Select a music cluster",
-        available_clusters
-    )
-
-    cluster_data = spotify_df[
-        spotify_df["cluster"] == selected_cluster
-    ].copy()
-
-    col1, col2, col3 = st.columns(3)
-
-    col1.metric(
-        "Songs in Cluster",
-        f"{len(cluster_data):,}"
-    )
-
-    col2.metric(
-        "Average Energy",
-        f"{cluster_data['energy'].mean():.3f}"
-    )
-
-    col3.metric(
-        "Average Valence",
-        f"{cluster_data['valence'].mean():.3f}"
-    )
-
-    st.subheader(
-        "🎵 Cluster Audio Characteristics"
-    )
-
-    cluster_features = [
-        "danceability",
-        "energy",
-        "valence",
-        "acousticness",
-        "instrumentalness",
-        "tempo"
-    ]
-
-    cluster_summary = (
-        cluster_data[cluster_features]
-        .mean()
-        .to_frame("Average Value")
-        .round(3)
-    )
-
-    st.dataframe(
-        cluster_summary,
-        use_container_width=True
-    )
-
-    st.subheader(
-        "🎶 Songs Belonging to This Cluster"
-    )
-
-    search_query = st.text_input(
-        "Search songs or artists in this cluster",
-        key="cluster_search"
-    )
-
-    filtered_cluster = cluster_data.copy()
-
-    if search_query.strip():
-
-        search_mask = (
-            filtered_cluster[track_column]
-            .astype(str)
-            .str.contains(
-                search_query,
-                case=False,
-                na=False,
-                regex=False
-            )
-            |
-            filtered_cluster[artist_column]
-            .astype(str)
-            .str.contains(
-                search_query,
-                case=False,
-                na=False,
-                regex=False
-            )
+        available_clusters = sorted(
+            spotify_df["cluster"].dropna().unique()
         )
 
-        filtered_cluster = filtered_cluster[search_mask]
+        st.subheader("📊 Cluster Overview")
 
-    display_columns = [
-        track_column,
-        artist_column,
-        "track_genre",
-        "popularity"
-    ]
+        cluster_counts = (
+            spotify_df["cluster"]
+            .value_counts()
+            .sort_index()
+        )
 
-    display_columns = [
-        col for col in display_columns
-        if col in filtered_cluster.columns
-    ]
+        col1, col2, col3 = st.columns(3)
 
-    st.caption(
-        f"Showing up to 50 of {len(filtered_cluster):,} matching songs."
-    )
+        col1.metric(
+            "Total Songs",
+            f"{len(spotify_df):,}"
+        )
 
-    st.dataframe(
-        filtered_cluster[display_columns].head(50),
-        use_container_width=True,
-        hide_index=True
-    )
+        col2.metric(
+            "Number of Clusters",
+            len(available_clusters)
+        )
 
-else:
+        col3.metric(
+            "Largest Cluster",
+            f"{cluster_counts.max():,}"
+        )
 
-    st.warning(
-        "K-Means cluster information is unavailable."
-    )
+        st.subheader("Cluster Distribution")
+
+        cluster_chart_data = (
+            cluster_counts
+            .rename_axis("Cluster")
+            .reset_index(name="Number of Songs")
+        )
+
+        st.bar_chart(
+            cluster_chart_data,
+            x="Cluster",
+            y="Number of Songs"
+        )
+
+        st.subheader("🔍 Explore an Individual Cluster")
+
+        selected_cluster = st.selectbox(
+            "Select a music cluster",
+            available_clusters
+        )
+
+        cluster_data = spotify_df[
+            spotify_df["cluster"] == selected_cluster
+        ].copy()
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric(
+            "Songs in Cluster",
+            f"{len(cluster_data):,}"
+        )
+
+        col2.metric(
+            "Average Energy",
+            f"{cluster_data['energy'].mean():.3f}"
+        )
+
+        col3.metric(
+            "Average Valence",
+            f"{cluster_data['valence'].mean():.3f}"
+        )
+
+        st.subheader(
+            "🎵 Cluster Audio Characteristics"
+        )
+
+        cluster_features = [
+            "danceability",
+            "energy",
+            "valence",
+            "acousticness",
+            "instrumentalness",
+            "tempo"
+        ]
+
+        cluster_summary = (
+            cluster_data[cluster_features]
+            .mean()
+            .to_frame("Average Value")
+            .round(3)
+        )
+
+        st.dataframe(
+            cluster_summary,
+            use_container_width=True
+        )
+
+        st.subheader(
+            "🎶 Songs Belonging to This Cluster"
+        )
+
+        search_query = st.text_input(
+            "Search songs or artists in this cluster",
+            key="cluster_search"
+        )
+
+        filtered_cluster = cluster_data.copy()
+
+        if search_query.strip():
+
+            search_mask = (
+                filtered_cluster[track_column]
+                .astype(str)
+                .str.contains(
+                    search_query,
+                    case=False,
+                    na=False,
+                    regex=False
+                )
+                |
+                filtered_cluster[artist_column]
+                .astype(str)
+                .str.contains(
+                    search_query,
+                    case=False,
+                    na=False,
+                    regex=False
+                )
+            )
+
+            filtered_cluster = filtered_cluster[search_mask]
+
+        display_columns = [
+            track_column,
+            artist_column,
+            "track_genre",
+            "popularity"
+        ]
+
+        display_columns = [
+            col for col in display_columns
+            if col in filtered_cluster.columns
+        ]
+
+        st.caption(
+            f"Showing up to 50 of {len(filtered_cluster):,} matching songs."
+        )
+
+        st.dataframe(
+            filtered_cluster[display_columns].head(50),
+            use_container_width=True,
+            hide_index=True
+        )
+
+    else:
+
+        st.warning(
+            "K-Means cluster information is unavailable."
+        )
 
 
 # ==========================================
 # 15. LANGUAGE EXPLORER
 # ==========================================
 
-st.divider()
+if selected_page == "Language Explorer":
 
-st.header("🌍 Explore Music by Language")
+    st.markdown("""
+    <div style="padding: 10px 0 25px 0;">
 
-st.write(
-    "Discover songs from different languages "
-    "using Echoes' language detection system."
-)
+        <p style="color:#A78BFA; font-size:12px;
+                  font-weight:700; letter-spacing:3px;">
+            MUSIC WITHOUT BORDERS
+        </p>
 
-if language_explorer_df.empty:
+        <h1 style="font-size:38px; font-weight:800;">
+            🌍 Explore Music Languages
+        </h1>
 
-    st.info("No language records are available yet.")
+        <p style="color:#B9AECF; font-size:16px;">
+            Travel across languages through music and discover songs from around the world.
+        </p>
 
-else:
+    </div>
+    """, unsafe_allow_html=True)
 
-    # Language statistics
-    language_counts = (
-        language_explorer_df["language"]
-        .fillna("Unknown")
-        .value_counts()
-        .sort_values(ascending=False)
+    st.write(
+        "Discover songs from different languages "
+        "using Echoes' language detection system."
     )
 
-    total_songs = len(language_explorer_df)
+    if language_explorer_df.empty:
 
-    detected_languages = language_explorer_df[
-        ~language_explorer_df["language"].isin(
-            ["Unknown", "Instrumental"]
-        )
-    ]["language"].nunique()
+        st.info("No language records are available yet.")
 
-    instrumental_count = (
-        language_explorer_df["language"] == "Instrumental"
-    ).sum()
+    else:
 
-    # Summary metrics
-    col1, col2, col3 = st.columns(3)
-
-    col1.metric(
-        "Songs with Records",
-        f"{total_songs:,}"
-    )
-
-    col2.metric(
-        "Languages Detected",
-        detected_languages
-    )
-
-    col3.metric(
-        "Instrumental Tracks",
-        int(instrumental_count)
-    )
-
-    # Language distribution
-    st.subheader("📊 Language Distribution")
-
-    language_chart = (
-        language_counts
-        .rename_axis("Language")
-        .reset_index(name="Number of Songs")
-    )
-
-    st.bar_chart(
-        language_chart,
-        x="Language",
-        y="Number of Songs"
-    )
-
-    # Search by language
-    st.subheader("🔎 Find Songs by Language")
-
-    available_languages = sorted(
-        language_explorer_df["language"]
-        .fillna("Unknown")
-        .unique()
-        .tolist()
-    )
-
-    selected_language = st.selectbox(
-        "Select a language",
-        available_languages,
-        key="language_selection"
-    )
-
-    filtered_songs = language_explorer_df[
-        language_explorer_df["language"].fillna("Unknown")
-        == selected_language
-    ].copy()
-
-    # Search by song or artist
-    search_query = st.text_input(
-        "Search by song or artist",
-        key="language_search"
-    )
-
-    if search_query.strip():
-
-        search_mask = (
-            filtered_songs[track_column]
-            .astype(str)
-            .str.contains(
-                search_query,
-                case=False,
-                na=False,
-                regex=False
-            )
-            |
-            filtered_songs[artist_column]
-            .astype(str)
-            .str.contains(
-                search_query,
-                case=False,
-                na=False,
-                regex=False
-            )
+        # Language statistics
+        language_counts = (
+            language_explorer_df["language"]
+            .fillna("Unknown")
+            .value_counts()
+            .sort_values(ascending=False)
         )
 
-        filtered_songs = filtered_songs[search_mask]
+        total_songs = len(language_explorer_df)
 
-    st.caption(
-        f"Showing {len(filtered_songs):,} matching songs."
-    )
+        detected_languages = language_explorer_df[
+            ~language_explorer_df["language"].isin(
+                ["Unknown", "Instrumental"]
+            )
+        ]["language"].nunique()
 
-    # Display results
-    display_columns = [
-        track_column,
-        artist_column,
-        "language",
-        "status"
-    ]
+        instrumental_count = (
+            language_explorer_df["language"] == "Instrumental"
+        ).sum()
 
-    if "track_genre" in filtered_songs.columns:
-        display_columns.append("track_genre")
+        # Summary metrics
+        col1, col2, col3 = st.columns(3)
 
-    if "popularity" in filtered_songs.columns:
-        display_columns.append("popularity")
+        col1.metric(
+            "Songs with Records",
+            f"{total_songs:,}"
+        )
 
-    st.dataframe(
-        filtered_songs[display_columns].head(100),
-        use_container_width=True,
-        hide_index=True
-    )
+        col2.metric(
+            "Languages Detected",
+            detected_languages
+        )
 
-    st.caption(
-        "This feature currently covers only songs present in "
-        "the language database, not the entire Spotify dataset. "
-        "Unknown means lyrics were unavailable, too short, "
-        "or no matching LRCLIB entry was found."
-    )
+        col3.metric(
+            "Instrumental Tracks",
+            int(instrumental_count)
+        )
+
+        # Language distribution
+        st.subheader("📊 Language Distribution")
+
+        language_chart = (
+            language_counts
+            .rename_axis("Language")
+            .reset_index(name="Number of Songs")
+        )
+
+        st.bar_chart(
+            language_chart,
+            x="Language",
+            y="Number of Songs"
+        )
+
+        # Search by language
+        st.subheader("🔎 Find Songs by Language")
+
+        available_languages = sorted(
+            language_explorer_df["language"]
+            .fillna("Unknown")
+            .unique()
+            .tolist()
+        )
+
+        selected_language = st.selectbox(
+            "Select a language",
+            available_languages,
+            key="language_selection"
+        )
+
+        filtered_songs = language_explorer_df[
+            language_explorer_df["language"].fillna("Unknown")
+            == selected_language
+        ].copy()
+
+        # Search by song or artist
+        search_query = st.text_input(
+            "Search by song or artist",
+            key="language_search"
+        )
+
+        if search_query.strip():
+
+            search_mask = (
+                filtered_songs[track_column]
+                .astype(str)
+                .str.contains(
+                    search_query,
+                    case=False,
+                    na=False,
+                    regex=False
+                )
+                |
+                filtered_songs[artist_column]
+                .astype(str)
+                .str.contains(
+                    search_query,
+                    case=False,
+                    na=False,
+                    regex=False
+                )
+            )
+
+            filtered_songs = filtered_songs[search_mask]
+
+        st.caption(
+            f"Showing {len(filtered_songs):,} matching songs."
+        )
+
+        # Display results
+        display_columns = [
+            track_column,
+            artist_column,
+            "language",
+            "status"
+        ]
+
+        if "track_genre" in filtered_songs.columns:
+            display_columns.append("track_genre")
+
+        if "popularity" in filtered_songs.columns:
+            display_columns.append("popularity")
+
+        st.dataframe(
+            filtered_songs[display_columns].head(100),
+            use_container_width=True,
+            hide_index=True
+        )
+
+        st.caption(
+            "This feature currently covers only songs present in "
+            "the language database, not the entire Spotify dataset. "
+            "Unknown means lyrics were unavailable, too short, "
+            "or no matching LRCLIB entry was found."
+        )
 
 # ==========================================
 # 16. FOOTER
