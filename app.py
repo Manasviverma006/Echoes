@@ -1168,14 +1168,14 @@ def create_sound_dna_chart(song):
 with st.sidebar:
 
     st.markdown("""
-    <div style="padding: 10px 0 25px 0;">
-        <h1 style="color:#A78BFA; font-size:30px;">
-            ◈ ECHOES
-        </h1>
-        <p style="color:#958AA8; font-size:12px;">
-            MUSIC INTELLIGENCE PLATFORM
-        </p>
-    </div>
+<div style="padding: 10px 0 25px 0;">
+<h1 style="color:#A78BFA; font-size:30px;">
+◈ ECHOES
+</h1>
+<p style="color:#958AA8; font-size:12px;">
+MUSIC INTELLIGENCE PLATFORM
+</p>
+</div>
     """, unsafe_allow_html=True)
 
     st.markdown("---")
@@ -1213,18 +1213,18 @@ if selected_page == "Home":
     # ==========================================
 
     st.markdown("""
-    <div class="echoes-hero">
-        <p class="echoes-eyebrow">YOUR MUSIC, DECODED</p>
-        <h1>
-            Discover the <span>science</span><br>
-            behind your sound.
-        </h1>
-        <p class="echoes-description">
-            Explore your music through machine learning.
-            Decode genres, uncover moods, discover similar songs
-            and understand the unique DNA of every track.
-        </p>
-    </div>
+<div class="echoes-hero">
+<p class="echoes-eyebrow">YOUR MUSIC, DECODED</p>
+<h1>
+Discover the <span>science</span><br>
+behind your sound.
+</h1>
+<p class="echoes-description">
+Explore your music through machine learning.
+Decode genres, uncover moods, discover similar songs
+and understand the unique DNA of every track.
+</p>
+</div>
     """, unsafe_allow_html=True)
 
 
@@ -1233,19 +1233,17 @@ if selected_page == "Home":
     # ==========================================
 
     st.markdown("""
-    <p style="color:#A78BFA; font-size:11px; font-weight:700;
-    letter-spacing:3px;">
-        YOUR MUSIC EXPERIENCE
-    </p>
-
-    <h2 style="color:#F5F3FF; font-size:28px; font-weight:800;
-    margin-top:5px;">
-        Explore Echoes
-    </h2>
-
-    <p style="color:#958AA8; font-size:14px;">
-        Six ways to understand, explore and discover music.
-    </p>
+<p style="color:#A78BFA; font-size:11px; font-weight:700;
+letter-spacing:3px;">
+YOUR MUSIC EXPERIENCE
+</p>
+<h2 style="color:#F5F3FF; font-size:28px; font-weight:800;
+margin-top:5px;">
+Explore Echoes
+</h2>
+<p style="color:#958AA8; font-size:14px;">
+Six ways to understand, explore and discover music.
+</p>
     """, unsafe_allow_html=True)
 
     # ==========================================
@@ -1342,20 +1340,18 @@ if selected_page == "Home":
 
                     st.markdown(
                         f"""
-                        <div style="
-                            font-size: 30px;
-                            margin-bottom: 14px;
-                        ">
-                            {feature["icon"]}
-                        </div>
-
-                        <div class="echoes-card-title">
-                            {feature["name"]}
-                        </div>
-
-                        <div class="echoes-card-description">
-                            {feature["description"]}
-                        </div>
+<div style="
+font-size: 30px;
+margin-bottom: 14px;
+">
+{feature["icon"]}
+</div>
+<div class="echoes-card-title">
+{feature["name"]}
+</div>
+<div class="echoes-card-description">
+{feature["description"]}
+</div>
                         """,
                         unsafe_allow_html=True
                     )
@@ -1384,15 +1380,15 @@ if selected_page == "Home":
     # ==========================================
 
     st.markdown("""
-    <div style="text-align:center; margin-top:50px;">
-        <p style="color:#A78BFA; font-size:13px;
-        font-weight:700; letter-spacing:3px;">
-            ECHOES
-        </p>
-        <p style="color:#756985; font-size:12px;">
-            Every song has a story. Discover yours.
-        </p>
-    </div>
+<div style="text-align:center; margin-top:50px;">
+<p style="color:#A78BFA; font-size:13px;
+font-weight:700; letter-spacing:3px;">
+ECHOES
+</p>
+<p style="color:#756985; font-size:12px;">
+Every song has a story. Discover yours.
+</p>
+</div>
     """, unsafe_allow_html=True)
 
 # ==========================================
@@ -1402,22 +1398,18 @@ if selected_page == "Home":
 if selected_page == "Analyse Music":
 
     st.markdown("""
-    <div style="padding: 10px 0 25px 0;">
-
-        <p style="color:#A78BFA; font-size:12px;
-                  font-weight:700; letter-spacing:3px;">
-            MACHINE LEARNING
-        </p>
-
-        <h1 style="font-size:38px; font-weight:800;">
-            🎧 Genre Intelligence
-        </h1>
-
-        <p style="color:#B9AECF; font-size:16px;">
-            Upload a track and let Echoes uncover its musical identity.
-        </p>
-
-    </div>
+<div style="padding: 10px 0 25px 0;">
+<p style="color:#A78BFA; font-size:12px;
+font-weight:700; letter-spacing:3px;">
+MACHINE LEARNING
+</p>
+<h1 style="font-size:38px; font-weight:800;">
+🎧 Genre Intelligence
+</h1>
+<p style="color:#B9AECF; font-size:16px;">
+Upload a track and let Echoes uncover its musical identity.
+</p>
+</div>
     """, unsafe_allow_html=True)
 
     uploaded_file = st.file_uploader(
@@ -1533,22 +1525,18 @@ if selected_page == "Analyse Music":
 if selected_page == "Similar Songs":
 
     st.markdown("""
-    <div style="padding: 10px 0 25px 0;">
-
-        <p style="color:#A78BFA; font-size:12px;
-                  font-weight:700; letter-spacing:3px;">
-            INTELLIGENT RECOMMENDATIONS
-        </p>
-
-        <h1 style="font-size:38px; font-weight:800;">
-            🎵 Discover Similar Sounds
-        </h1>
-
-        <p style="color:#B9AECF; font-size:16px;">
-            Find tracks that share similar musical characteristics.
-        </p>
-
-    </div>
+<div style="padding: 10px 0 25px 0;">
+<p style="color:#A78BFA; font-size:12px;
+font-weight:700; letter-spacing:3px;">
+INTELLIGENT RECOMMENDATIONS
+</p>
+<h1 style="font-size:38px; font-weight:800;">
+🎵 Discover Similar Sounds
+</h1>
+<p style="color:#B9AECF; font-size:16px;">
+Find tracks that share similar musical characteristics.
+</p>
+</div>
     """, unsafe_allow_html=True)
 
     similar_song_name = st.text_input(
@@ -1628,22 +1616,18 @@ if selected_page == "Similar Songs":
 if selected_page == "Mood Studio":
 
     st.markdown("""
-    <div style="padding: 10px 0 25px 0;">
-
-        <p style="color:#A78BFA; font-size:12px;
-                  font-weight:700; letter-spacing:3px;">
-            MUSIC MEETS EMOTION
-        </p>
-
-        <h1 style="font-size:38px; font-weight:800;">
-            💫 Music for Your Mood
-        </h1>
-
-        <p style="color:#B9AECF; font-size:16px;">
-            Discover music that resonates with how you feel.
-        </p>
-
-    </div>
+<div style="padding: 10px 0 25px 0;">
+<p style="color:#A78BFA; font-size:12px;
+font-weight:700; letter-spacing:3px;">
+MUSIC MEETS EMOTION
+</p>
+<h1 style="font-size:38px; font-weight:800;">
+💫 Music for Your Mood
+</h1>
+<p style="color:#B9AECF; font-size:16px;">
+Discover music that resonates with how you feel.
+</p>
+</div>
     """, unsafe_allow_html=True)
 
     st.write(
@@ -1721,22 +1705,18 @@ if selected_page == "Mood Studio":
 if selected_page == "Sound DNA":
 
     st.markdown("""
-    <div style="padding: 10px 0 25px 0;">
-
-        <p style="color:#A78BFA; font-size:12px;
-                  font-weight:700; letter-spacing:3px;">
-            THE SCIENCE OF SOUND
-        </p>
-
-        <h1 style="font-size:38px; font-weight:800;">
-            🧬 Decode Your Sound DNA
-        </h1>
-
-        <p style="color:#B9AECF; font-size:16px;">
-            Explore the unique acoustic fingerprint hidden inside every song.
-        </p>
-
-    </div>
+<div style="padding: 10px 0 25px 0;">
+<p style="color:#A78BFA; font-size:12px;
+font-weight:700; letter-spacing:3px;">
+THE SCIENCE OF SOUND
+</p>
+<h1 style="font-size:38px; font-weight:800;">
+🧬 Decode Your Sound DNA
+</h1>
+<p style="color:#B9AECF; font-size:16px;">
+Explore the unique acoustic fingerprint hidden inside every song.
+</p>
+</div>
     """, unsafe_allow_html=True)
 
     st.write(
@@ -1883,22 +1863,18 @@ if selected_page == "Sound DNA":
 if selected_page == "Explore Clusters":
 
     st.markdown("""
-    <div style="padding: 10px 0 25px 0;">
-
-        <p style="color:#A78BFA; font-size:12px;
-                  font-weight:700; letter-spacing:3px;">
-            UNSUPERVISED MACHINE LEARNING
-        </p>
-
-        <h1 style="font-size:38px; font-weight:800;">
-            🌌 Explore Music Universes
-        </h1>
-
-        <p style="color:#B9AECF; font-size:16px;">
-            Discover hidden patterns and relationships between songs through clustering.
-        </p>
-
-    </div>
+<div style="padding: 10px 0 25px 0;">
+<p style="color:#A78BFA; font-size:12px;
+font-weight:700; letter-spacing:3px;">
+UNSUPERVISED MACHINE LEARNING
+</p>
+<h1 style="font-size:38px; font-weight:800;">
+🌌 Explore Music Universes
+</h1>
+<p style="color:#B9AECF; font-size:16px;">
+Discover hidden patterns and relationships between songs through clustering.
+</p>
+</div>
     """, unsafe_allow_html=True)
 
     st.write(
@@ -2075,22 +2051,18 @@ if selected_page == "Explore Clusters":
 if selected_page == "Language Explorer":
 
     st.markdown("""
-    <div style="padding: 10px 0 25px 0;">
-
-        <p style="color:#A78BFA; font-size:12px;
-                  font-weight:700; letter-spacing:3px;">
-            MUSIC WITHOUT BORDERS
-        </p>
-
-        <h1 style="font-size:38px; font-weight:800;">
-            🌍 Explore Music Languages
-        </h1>
-
-        <p style="color:#B9AECF; font-size:16px;">
-            Travel across languages through music and discover songs from around the world.
-        </p>
-
-    </div>
+<div style="padding: 10px 0 25px 0;">
+<p style="color:#A78BFA; font-size:12px;
+font-weight:700; letter-spacing:3px;">
+MUSIC WITHOUT BORDERS
+</p>
+<h1 style="font-size:38px; font-weight:800;">
+🌍 Explore Music Languages
+</h1>
+<p style="color:#B9AECF; font-size:16px;">
+Travel across languages through music and discover songs from around the world.
+</p>
+</div>
     """, unsafe_allow_html=True)
 
     st.write(
